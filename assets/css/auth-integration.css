@@ -1,0 +1,586 @@
+.auth-status{display:none;margin-top:14px;padding:11px 13px;border-radius:10px;font-size:11px;line-height:1.6;border:1px solid #dce5eb;background:#f4f7fa;color:#425466}
+.auth-status.is-visible{display:block}
+.auth-status[data-type="error"]{background:#fff0f0;border-color:#f2d0d0;color:#a63c45}
+.auth-status[data-type="success"]{background:#e8f4f0;border-color:#cce5dc;color:#176553}
+.auth-spinner{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:authSpin .7s linear infinite}
+@keyframes authSpin{to{transform:rotate(360deg)}}
+.auth-data-notice{margin:0 0 18px;padding:12px 14px;border-radius:11px;background:#fff8e9;border:1px solid #f0dfb7;color:#76591f;font-size:11px;line-height:1.65}
+.auth-data-notice strong{font-weight:800}
+#mainNav [hidden]{display:none!important}
+
+/* =========================================
+   SIDEBAR FIX - MENU SCROLL, PROFIL TETAP
+========================================= */
+
+/* Sidebar tidak ikut memanjang ketika isi menu banyak */
+.sidebar {
+  overflow: hidden;
+}
+
+/* Hanya bagian menu utama yang bisa digulir */
+.main-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 3px;
+}
+
+/* Area bantuan dan profil selalu berada di bawah */
+.sidebar-bottom {
+  flex: 0 0 auto;
+  margin-top: auto;
+}
+
+/* Scrollbar menu dibuat lebih tipis */
+.main-nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+.main-nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .22);
+  border-radius: 10px;
+}
+
+.main-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Pastikan profil tetap bisa diklik */
+.profile-mini {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+/* =========================================
+   FINAL V1 - SIDEBAR STABIL
+========================================= */
+
+.sidebar {
+  width: 258px;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-brand,
+.institution-switch,
+.nav-caption,
+.sidebar-bottom {
+  flex-shrink: 0;
+}
+
+.main-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sidebar-bottom {
+  flex: 0 0 auto;
+  margin-top: auto;
+}
+
+@media (max-width: 760px) {
+  .sidebar {
+    width: 275px;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .mobile-overlay.active {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+  }
+}
+/* =========================================
+   FINAL V1 - AUTH LOADING & SIDEBAR
+========================================= */
+
+/* Cegah halaman aplikasi muncul sebelum sesi diperiksa */
+.sps-auth-booting #loginScreen,
+.sps-auth-booting #appShell {
+  visibility: hidden;
+}
+
+.sps-auth-booting::after {
+  content: "Memeriksa sesi aplikasi...";
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #f5f7fa;
+  color: #718096;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 9999;
+}
+
+/* Ukuran sidebar desktop */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 258px;
+  height: 100vh;
+  height: 100dvh;
+  box-sizing: border-box;
+  padding: 22px 15px 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.main-area {
+  margin-left: 258px;
+  min-width: 0;
+}
+
+.sidebar-brand,
+.institution-switch,
+.nav-caption,
+.sidebar-bottom,
+.profile-mini {
+  flex-shrink: 0;
+}
+
+.sidebar-brand {
+  padding-bottom: 22px;
+}
+
+.institution-switch {
+  margin-bottom: 20px;
+}
+
+.main-nav {
+  display: grid;
+  grid-auto-rows: min-content;
+  align-content: start;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  gap: 5px;
+  overscroll-behavior: contain;
+  padding-right: 3px;
+}
+
+.sidebar-bottom {
+  flex: 0 0 auto;
+  margin-top: auto;
+}
+
+.profile-mini {
+  width: 100%;
+  min-width: 0;
+  cursor: pointer;
+}
+
+/* Ukuran sidebar HP */
+@media (max-width: 760px) {
+  .sidebar {
+    width: min(286px, 86vw);
+    max-width: 86vw;
+    height: 100vh;
+    height: 100dvh;
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+    z-index: 30;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main-area {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .mobile-overlay.active {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 18, 30, .45);
+    z-index: 25;
+  }
+}
+/* SPS LOGIN POLISH — tempelkan seluruh isi file ini di bagian paling bawah assets/css/auth-integration.css agar dimuat setelah aturan login sebelumnya. */
+
+.login-screen {
+  background: #f5f7fa;
+}
+
+.login-panel {
+  padding: clamp(24px, 5vw, 54px);
+}
+
+.login-form-wrap {
+  width: min(100%, 440px);
+  padding: clamp(22px, 4vw, 38px);
+  border: 1px solid #e8edf1;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 18px 55px rgba(16, 36, 58, 0.08);
+}
+
+.login-form-wrap .brand-dark {
+  margin-bottom: 42px;
+}
+
+.login-form-wrap h2 {
+  margin: 7px 0 10px;
+  color: #172b3e;
+  font-size: clamp(27px, 4vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.login-form-wrap > p.muted {
+  margin-bottom: 0;
+  color: #758394;
+  line-height: 1.75;
+}
+
+.login-form-wrap form {
+  margin-top: 27px;
+}
+
+.login-form-wrap label {
+  margin: 17px 0 8px;
+  color: #24384a;
+  font-size: 13px;
+}
+
+.login-form-wrap input {
+  min-height: 54px;
+  padding: 14px 16px;
+  border: 1px solid #dfe6eb;
+  border-radius: 13px;
+  background: #fbfcfd;
+  font-size: 15px;
+}
+
+.login-form-wrap input:focus {
+  border-color: #247a69;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(36, 122, 105, 0.1);
+}
+
+.password-wrap input {
+  padding-right: 52px;
+}
+
+.password-toggle {
+  top: 7px;
+  right: 7px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: #647789;
+}
+
+.password-toggle:hover {
+  background: #edf5f2;
+  color: #247a69;
+}
+
+.login-form-wrap .btn-primary {
+  min-height: 54px;
+  margin-top: 23px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #247a69, #176553);
+  box-shadow: 0 8px 18px rgba(36, 122, 105, 0.18);
+  font-size: 14px;
+  letter-spacing: 0.1px;
+}
+
+.login-form-wrap .btn-primary:hover {
+  box-shadow: 0 11px 22px rgba(36, 122, 105, 0.23);
+}
+
+.login-form-wrap .btn-primary:disabled {
+  opacity: 0.75;
+  cursor: wait;
+  transform: none;
+}
+
+.sps-recovery-links {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 17px 0 3px !important;
+  color: #9aa6b2 !important;
+  font-size: 12px !important;
+}
+
+.sps-recovery-links button,
+.sps-recovery-back {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 5px 2px !important;
+  color: #247a69 !important;
+  font: inherit !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+}
+
+.sps-recovery-links button:hover,
+.sps-recovery-back:hover {
+  color: #145b4d !important;
+  text-decoration: underline;
+}
+
+.auth-status {
+  margin: 16px 0 0 !important;
+  padding: 12px 14px !important;
+  border-radius: 12px !important;
+  font-size: 12px !important;
+  line-height: 1.65 !important;
+}
+
+.login-help {
+  margin: 24px 0 12px !important;
+  color: #657486;
+  font-size: 12px !important;
+  line-height: 1.7;
+}
+
+.login-help a {
+  color: #247a69;
+  font-weight: 700;
+}
+
+.login-form-wrap .tiny {
+  margin: 25px 0 0;
+  color: #98a3ae;
+  font-size: 11px;
+}
+
+.sps-recovery-panel {
+  border-radius: 15px !important;
+  border-color: #e2e9ed !important;
+  box-shadow: 0 12px 30px rgba(16, 36, 58, 0.07) !important;
+}
+
+@media (max-width: 760px) {
+  .login-screen {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: radial-gradient(
+        circle at 100% 0%,
+        rgba(213, 170, 85, 0.13),
+        transparent 32%
+      ),
+      linear-gradient(180deg, #f7f9fa 0%, #fff 34%);
+  }
+
+  .login-panel {
+    min-height: 100vh;
+    min-height: 100dvh;
+    align-items: start;
+    padding: 26px 20px 34px;
+  }
+
+  .login-form-wrap {
+    width: 100%;
+    max-width: 470px;
+    margin: 0 auto;
+    padding: 24px 21px;
+    border: 1px solid rgba(224, 231, 235, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 12px 38px rgba(16, 36, 58, 0.055);
+  }
+
+  .login-form-wrap .brand-dark {
+    margin-bottom: 44px;
+  }
+
+  .login-form-wrap h2 {
+    font-size: clamp(29px, 8vw, 36px);
+  }
+
+  .login-form-wrap > p.muted {
+    font-size: 14px;
+  }
+
+  .login-form-wrap form {
+    margin-top: 27px;
+  }
+
+  .login-form-wrap input {
+    min-height: 56px;
+    font-size: 15px;
+  }
+
+  .login-form-wrap .btn-primary {
+    min-height: 56px;
+  }
+
+  .sps-recovery-links {
+    margin-top: 18px !important;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .login-panel {
+    padding: 17px 12px 25px;
+  }
+
+  .login-form-wrap {
+    padding: 21px 16px;
+  }
+}
+
+.sps-access-context {
+  margin: 18px 0 22px;
+  padding: 16px;
+  border: 1px solid #e2e9ed;
+  border-radius: 14px;
+  background: #f7fafc;
+}
+
+.sps-access-current {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sps-access-current small {
+  color: #247a69;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.sps-access-current strong {
+  color: #172b3e;
+  font-size: 17px;
+}
+
+.sps-access-current span {
+  color: #758394;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.sps-access-context details {
+  margin-top: 14px;
+  border-top: 1px solid #e2e9ed;
+  padding-top: 12px;
+}
+
+.sps-access-context summary {
+  color: #247a69;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sps-access-links {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.sps-access-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  border: 1px solid #e2e9ed;
+  border-radius: 10px;
+  background: white;
+  color: #172b3e;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sps-access-links a:hover {
+  border-color: #247a69;
+  background: #eef6f3;
+}
+
+/* =========================================
+   SPS LOGIN - PILIHAN HAK AKSES
+========================================= */
+
+#loginForm #spsRoleSelect {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  box-sizing: border-box;
+  margin: 0 0 17px;
+  padding: 13px 42px 13px 15px;
+
+  border: 1px solid #dfe6eb;
+  border-radius: 13px;
+
+  background-color: #fbfcfd;
+  color: #24384a;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  outline: none;
+  appearance: auto;
+  -webkit-appearance: auto;
+
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease,
+    background-color .2s ease;
+}
+
+#loginForm #spsRoleSelect:focus {
+  border-color: var(--teal, #247a69);
+  background-color: #fff;
+  box-shadow: 0 0 0 4px
+    color-mix(in srgb, var(--teal, #247a69) 12%, transparent);
+}
+
+#loginForm #spsRoleSelect:hover {
+  border-color: var(--teal, #247a69);
+}
+
+#loginForm #spsRoleSelect option {
+  padding: 12px;
+  background: #fff;
+  color: #24384a;
+}
+
+#loginForm label[for="spsRoleSelect"] {
+  display: block;
+  margin: 17px 0 8px;
+  color: #24384a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  #loginForm #spsRoleSelect {
+    min-height: 56px;
+    font-size: 15px;
+  }
+}

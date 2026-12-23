@@ -1,0 +1,364 @@
+
+.sc-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 13000;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  background: rgba(7, 20, 33, .62);
+}
+
+.sc-dialog {
+  width: min(100%, 680px);
+  max-height: 92vh;
+  overflow: auto;
+  padding: 21px;
+  border-radius: 17px;
+  background: #fff;
+}
+
+.sc-heading,
+.sc-item-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sc-heading {
+  margin-bottom: 20px;
+}
+
+.sc-heading h2 {
+  margin: 5px 0;
+  font-size: 19px;
+}
+
+.sc-heading p,
+.sc-item p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.sc-dialog h3 {
+  margin: 14px 0 10px;
+  font-size: 13px;
+}
+
+.sc-list {
+  display: grid;
+  gap: 10px;
+}
+
+.sc-item {
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.sc-item-head b,
+.sc-item-head small {
+  display: block;
+}
+
+.sc-item-head b {
+  font-size: 12px;
+}
+
+.sc-item-head small,
+.sc-item > small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.sc-item-value {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--teal);
+}
+
+.sc-item p {
+  line-height: 1.5;
+}
+
+.sc-status {
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.sc-status.active {
+  background: #e8f5ee;
+  color: #287b56;
+}
+
+.sc-status.inactive {
+  background: #f0f1f3;
+  color: #6c7580;
+}
+
+.sc-deactivate {
+  margin-top: 12px;
+  font-size: 10px;
+}
+
+.sc-empty {
+  padding: 18px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.sc-form-section {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+.sc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.sc-field span {
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sc-field input,
+.sc-field select,
+.sc-field textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+}
+
+.sc-field small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.sc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.sc-info {
+  margin: 12px 0;
+  padding: 11px;
+  border-radius: 9px;
+  background: #edf5f1;
+  color: #287b56;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.sc-submit {
+  width: 100%;
+  margin-top: 5px;
+}
+
+@media(max-width: 520px) {
+  .sc-dialog {
+    padding: 15px;
+  }
+
+  .sc-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* HALAMAN MASTER DAFTAR KERINGANAN */
+
+.sc-page-state {
+  padding: 30px;
+  text-align: center;
+  display: grid;
+  gap: 10px;
+}
+
+.sc-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.sc-summary article {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface, #fff);
+}
+
+.sc-summary small,
+.sc-summary b {
+  display: block;
+}
+
+.sc-summary small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.sc-summary b {
+  margin-top: 7px;
+  font-size: 25px;
+}
+
+.sc-master-toolbar {
+  display: grid;
+  grid-template-columns: 1fr 190px;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.sc-master-toolbar input,
+.sc-master-toolbar select {
+  min-width: 0;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+}
+
+.sc-master-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sc-master-card {
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.sc-master-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sc-master-top h3 {
+  margin: 0 0 5px;
+  font-size: 14px;
+}
+
+.sc-master-top small,
+.sc-master-payment span,
+.sc-master-value small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.sc-master-payment,
+.sc-master-value {
+  display: grid;
+  gap: 5px;
+  margin-top: 15px;
+}
+
+.sc-master-payment b {
+  font-size: 12px;
+}
+
+.sc-master-value b {
+  color: var(--teal);
+  font-size: 16px;
+}
+
+.sc-master-card p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.sc-master-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.sc-master-card .sc-deactivate {
+  width: 100%;
+}
+
+.sc-student-section {
+  margin: 20px 0;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.sc-student-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.sc-student-heading h3 {
+  margin: 5px 0;
+}
+
+.sc-student-item {
+  display: grid;
+  gap: 7px;
+  padding: 13px;
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.sc-student-item strong {
+  color: var(--teal);
+}
+
+.sc-student-item small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+@media(max-width:650px) {
+  .sc-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-master-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-master-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-student-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

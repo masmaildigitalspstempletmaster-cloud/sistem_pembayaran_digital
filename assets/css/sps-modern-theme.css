@@ -1,0 +1,705 @@
+/* SPS Modern Theme — Pilihan 3: Premium Elegan (Emerald Gelap & Emas) */
+:root {
+  --sps-emerald-dark: #022c22;
+  --sps-emerald-mid: #064e3b;
+  --sps-emerald-light: #065f46;
+  --sps-primary: #059669;
+  --sps-primary-hover: #047857;
+  --sps-gold: #eab308;
+  --sps-gold-soft: #fef3c7;
+  --sps-bg: #f3f6f4;
+  --sps-border: rgba(6, 78, 59, 0.1);
+  --sps-shadow: 0 12px 30px rgba(2, 44, 34, 0.06);
+}
+
+body {
+  background: var(--sps-bg);
+}
+
+/* Sidebar Emerald Gelap + Aksen Emas */
+.sidebar {
+  background: linear-gradient(180deg, var(--sps-emerald-dark) 0%, var(--sps-emerald-mid) 100%) !important;
+  color: #f8fafc !important;
+  border-right: 0 !important;
+  box-shadow: 6px 0 24px rgba(2, 44, 34, 0.16);
+}
+.sidebar a,
+.sidebar button,
+.sidebar-brand {
+  color: rgba(248, 250, 252, 0.92) !important;
+}
+.sidebar .active,
+.sidebar [aria-current="page"] {
+  background: linear-gradient(90deg, #059669, #10b981) !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.32);
+  border-left: 3px solid var(--sps-gold) !important;
+}
+
+/* Topbar & Header Halaman Seragam di Semua Halaman */
+.topbar {
+  background: linear-gradient(90deg, var(--sps-emerald-dark) 0%, var(--sps-emerald-mid) 100%) !important;
+  color: #f8fafc !important;
+  border-bottom: 1px solid rgba(234, 179, 8, 0.22) !important;
+}
+.topbar .breadcrumb,
+.topbar .breadcrumb b,
+.topbar .top-date,
+.topbar .top-user b,
+.topbar .top-user small {
+  color: #f8fafc !important;
+}
+.topbar .breadcrumb b {
+  color: #fde047 !important;
+}
+.topbar .icon-btn {
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.page-heading {
+  background: linear-gradient(135deg, var(--sps-emerald-dark) 0%, var(--sps-emerald-mid) 62%, var(--sps-emerald-light) 100%) !important;
+  color: #ffffff !important;
+  padding: 20px 24px !important;
+  border-radius: 18px !important;
+  margin-bottom: 18px !important;
+  border: 1px solid rgba(234, 179, 8, 0.28) !important;
+  box-shadow: 0 14px 30px rgba(2, 44, 34, 0.14) !important;
+}
+.page-heading .eyebrow {
+  color: #fde047 !important;
+  letter-spacing: 0.08em;
+}
+.page-heading h1 {
+  color: #ffffff !important;
+}
+.page-heading p {
+  color: rgba(236, 253, 245, 0.85) !important;
+}
+.page-heading .btn-outline {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  border-color: rgba(234, 179, 8, 0.45) !important;
+}
+.page-heading .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Panel & Kartu Umum di Semua Halaman */
+.panel,
+.dsh-period {
+  background: #ffffff;
+  border: 1px solid var(--sps-border) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--sps-shadow) !important;
+}
+
+/* Kartu Statistik: Pilihan 3 (Premium Elegan — Pastel Lembut + Emerald Gelap & Emas) */
+.dsh-stats {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+
+.dsh-stats .dsh-stat,
+.dsh-stats .stat-card,
+.pay-stats article,
+.fin-stats article,
+.rpt-stats article,
+.sc-summary article,
+.mb-summary article,
+.pt-summary article,
+.stats-grid .stat-card {
+  border-radius: 18px !important;
+  border: 1px solid rgba(6, 78, 59, 0.09) !important;
+  box-shadow: 0 10px 26px rgba(2, 44, 34, 0.06) !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.dsh-stats .dsh-stat:hover,
+.dsh-stats .stat-card:hover,
+.stats-grid .stat-card:hover,
+.pay-stats article:hover,
+.fin-stats article:hover,
+.rpt-stats article:hover,
+.sc-summary article:hover,
+.mb-summary article:hover,
+.pt-summary article:hover {
+  transform: translateY(-2px);
+  border-color: rgba(234, 179, 8, 0.42) !important;
+  box-shadow: 0 16px 32px rgba(2, 44, 34, 0.1) !important;
+}
+
+/* Pastel lembut per kartu (1-6) */
+.dsh-stats .dsh-stat:nth-child(1),
+.dsh-stats .stat-card:nth-child(1) {
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%) !important;
+}
+.dsh-stats .dsh-stat:nth-child(2),
+.dsh-stats .stat-card:nth-child(2) {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%) !important;
+}
+.dsh-stats .dsh-stat:nth-child(3),
+.dsh-stats .stat-card:nth-child(3) {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
+}
+.dsh-stats .dsh-stat:nth-child(4),
+.dsh-stats .stat-card:nth-child(4) {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%) !important;
+}
+.dsh-stats .dsh-stat:nth-child(5),
+.dsh-stats .stat-card:nth-child(5) {
+  background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%) !important;
+}
+.dsh-stats .dsh-stat:nth-child(6),
+.dsh-stats .stat-card:nth-child(6) {
+  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%) !important;
+}
+
+/* Kartu ke-7 (Tagihan mendatang): Emerald Gelap + Aksen Emas, melebar penuh */
+.dsh-stats .dsh-stat:nth-child(7),
+.dsh-stats .stat-card:nth-child(7) {
+  grid-column: 1 / -1 !important;
+  background: linear-gradient(135deg, #022c22 0%, #064e3b 60%, #065f46 100%) !important;
+  border: 1px solid rgba(234, 179, 8, 0.35) !important;
+  color: #ffffff !important;
+}
+.dsh-stats .dsh-stat:nth-child(7) .stat-label,
+.dsh-stats .dsh-stat:nth-child(7) .stat-value,
+.dsh-stats .dsh-stat:nth-child(7) .stat-foot,
+.dsh-stats .stat-card:nth-child(7) .stat-label,
+.dsh-stats .stat-card:nth-child(7) .stat-value,
+.dsh-stats .stat-card:nth-child(7) .stat-foot {
+  color: #ffffff !important;
+}
+.dsh-stats .dsh-stat:nth-child(7) .muted,
+.dsh-stats .stat-card:nth-child(7) .muted {
+  background: rgba(234, 179, 8, 0.2) !important;
+  color: #fde047 !important;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+/* Teks gelap & nominal menonjol pada kartu 1-6 */
+.dsh-stats .dsh-stat .stat-label,
+.dsh-stats .stat-card .stat-label {
+  color: #334155 !important;
+  font-weight: 600;
+}
+
+.dsh-stats .dsh-stat .stat-value,
+.dsh-stats .stat-card .stat-value {
+  color: #064e3b !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+}
+
+.dsh-stats .dsh-stat .stat-foot,
+.dsh-stats .dsh-stat .muted,
+.dsh-stats .stat-card .stat-foot,
+.dsh-stats .stat-card .muted {
+  color: #475569 !important;
+}
+
+/* Ikon berwarna dengan latar pastel */
+.dsh-stats .dsh-stat .stat-icon,
+.dsh-stats .stat-card .stat-icon {
+  border-radius: 12px !important;
+  background: #d1fae5 !important;
+  color: #047857 !important;
+}
+.dsh-stats .dsh-stat:nth-child(2) .stat-icon,
+.dsh-stats .stat-card:nth-child(2) .stat-icon {
+  background: #bfdbfe !important;
+  color: #1d4ed8 !important;
+}
+.dsh-stats .dsh-stat:nth-child(3) .stat-icon,
+.dsh-stats .stat-card:nth-child(3) .stat-icon {
+  background: #fde68a !important;
+  color: #b45309 !important;
+}
+.dsh-stats .dsh-stat:nth-child(4) .stat-icon,
+.dsh-stats .stat-card:nth-child(4) .stat-icon {
+  background: #bbf7d0 !important;
+  color: #15803d !important;
+}
+.dsh-stats .dsh-stat:nth-child(5) .stat-icon,
+.dsh-stats .stat-card:nth-child(5) .stat-icon {
+  background: #a5f3fc !important;
+  color: #0e7490 !important;
+}
+.dsh-stats .dsh-stat:nth-child(6) .stat-icon,
+.dsh-stats .stat-card:nth-child(6) .stat-icon {
+  background: #fecdd3 !important;
+  color: #be123c !important;
+}
+.dsh-stats .dsh-stat:nth-child(7) .stat-icon,
+.dsh-stats .stat-card:nth-child(7) .stat-icon {
+  background: rgba(234, 179, 8, 0.22) !important;
+  color: #fde047 !important;
+}
+/* Panel Grafik Harian Responsif */
+.sps-chart-panel {
+  margin-top: 18px;
+  background: #ffffff;
+  border: 1px solid rgba(38, 27, 92, 0.09);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 12px 30px rgba(30, 27, 75, 0.06);
+}
+.sps-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.sps-chart-head h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #1e1b4b;
+}
+.sps-chart-head small {
+  color: #64748b;
+  font-size: 12.5px;
+}
+.sps-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334155;
+}
+.sps-chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sps-chart-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+.sps-chart-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.sps-chart-canvas {
+  display: block;
+  width: 100%;
+  min-width: 520px;
+  height: 240px;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .dsh-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .dsh-stats .dsh-stat,
+  .dsh-stats .stat-card {
+    grid-column: span 1 !important;
+  }
+  .dsh-stats .dsh-stat:nth-child(7),
+  .dsh-stats .stat-card:nth-child(7) {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+  }
+}
+
+/* HP */
+@media (max-width: 640px) {
+  .dsh-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .dsh-stats .dsh-stat:nth-child(7),
+  .dsh-stats .stat-card:nth-child(7) {
+    width: 100% !important;
+  }
+  .dsh-stats .dsh-stat .stat-value {
+    font-size: 16px !important;
+  }
+}
+
+/* Tombol modern seragam */
+.btn-primary {
+  background: linear-gradient(135deg, #4f46e5, #6366f1) !important;
+  border-color: transparent !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 18px rgba(79, 70, 229, 0.22);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #4338ca, #4f46e5) !important;
+}
+.btn-outline {
+  border-radius: 12px !important;
+  border-color: #cbd5e1 !important;
+  font-weight: 600 !important;
+  background: #ffffff !important;
+}
+.btn-outline:hover {
+  border-color: var(--sps-primary) !important;
+  color: var(--sps-primary) !important;
+}
+
+/* Formulir modern & seragam */
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="month"],
+input[type="datetime-local"],
+input[type="tel"],
+select,
+textarea,
+.search-input {
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px !important;
+  padding: 10px 13px;
+  font-size: 14px;
+  color: #1e293b;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+input:focus,
+select:focus,
+textarea:focus,
+.search-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--sps-primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+}
+
+/* Responsif HP: 2×2 kartu statistik & target sentuh nyaman */
+@media (max-width: 768px) {
+  .dsh-stats {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  .dsh-stats .dsh-stat,
+  .dsh-stats .stat-card {
+    padding: 14px !important;
+  }
+  .dsh-stats .dsh-stat .stat-value {
+    font-size: 18px !important;
+  }
+  .btn-primary,
+  .btn-outline {
+    min-height: 42px;
+  }
+}
+/* Kartu Statistik di Semua Halaman: Pastel Lembut + Teks Emerald + Auto Icon */
+.stats-grid:not(.dsh-stats) .stat-card:nth-child(6n+1),
+.pay-stats article:nth-child(6n+1),
+.fin-stats article:nth-child(6n+1),
+.rpt-stats article:nth-child(6n+1),
+.sc-summary article:nth-child(6n+1),
+.mb-summary article:nth-child(6n+1),
+.pt-summary article:nth-child(6n+1) {
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%) !important;
+}
+.stats-grid:not(.dsh-stats) .stat-card:nth-child(6n+2),
+.pay-stats article:nth-child(6n+2),
+.fin-stats article:nth-child(6n+2),
+.rpt-stats article:nth-child(6n+2),
+.sc-summary article:nth-child(6n+2),
+.mb-summary article:nth-child(6n+2),
+.pt-summary article:nth-child(6n+2) {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%) !important;
+}
+.stats-grid:not(.dsh-stats) .stat-card:nth-child(6n+3),
+.pay-stats article:nth-child(6n+3),
+.fin-stats article:nth-child(6n+3),
+.rpt-stats article:nth-child(6n+3),
+.sc-summary article:nth-child(6n+3),
+.mb-summary article:nth-child(6n+3),
+.pt-summary article:nth-child(6n+3) {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
+}
+.stats-grid:not(.dsh-stats) .stat-card:nth-child(6n+4),
+.pay-stats article:nth-child(6n+4),
+.fin-stats article:nth-child(6n+4),
+.rpt-stats article:nth-child(6n+4),
+.sc-summary article:nth-child(6n+4),
+.mb-summary article:nth-child(6n+4),
+.pt-summary article:nth-child(6n+4) {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%) !important;
+}
+.stats-grid:not(.dsh-stats) .stat-card:nth-child(6n+5),
+.pay-stats article:nth-child(6n+5),
+.fin-stats article:nth-child(6n+5),
+.rpt-stats article:nth-child(6n+5),
+.sc-summary article:nth-child(6n+5),
+.mb-summary article:nth-child(6n+5),
+.pt-summary article:nth-child(6n+5) {
+  background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%) !important;
+}
+.stats-grid:not(.dsh-stats) .stat-card:nth-child(6n+6),
+.pay-stats article:nth-child(6n+6),
+.fin-stats article:nth-child(6n+6),
+.rpt-stats article:nth-child(6n+6),
+.sc-summary article:nth-child(6n+6),
+.mb-summary article:nth-child(6n+6),
+.pt-summary article:nth-child(6n+6) {
+  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%) !important;
+}
+
+.stats-grid:not(.dsh-stats) .stat-card .stat-label,
+.pay-stats article span,
+.pay-stats article small,
+.fin-stats article span,
+.fin-stats article small,
+.rpt-stats article span,
+.rpt-stats article small,
+.sc-summary article small,
+.mb-summary article small,
+.mb-summary article span,
+.pt-summary article small,
+.pt-summary article span {
+  color: #334155 !important;
+  font-weight: 600;
+}
+
+.stats-grid:not(.dsh-stats) .stat-card .stat-value,
+.pay-stats article strong,
+.pay-stats article .stat-value,
+.fin-stats article strong,
+.fin-stats article .stat-value,
+.rpt-stats article strong,
+.rpt-stats article .stat-value,
+.sc-summary article b,
+.mb-summary article b,
+.pt-summary article b {
+  color: #064e3b !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+}
+
+.sps-auto-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  background: #d1fae5;
+  color: #047857;
+  flex-shrink: 0;
+}
+.stats-grid:not(.dsh-stats) .stat-card:nth-child(6n+2) .sps-auto-icon,
+.pay-stats article:nth-child(6n+2) .sps-auto-icon,
+.fin-stats article:nth-child(6n+2) .sps-auto-icon,
+.rpt-stats article:nth-child(6n+2) .sps-auto-icon,
+.sc-summary article:nth-child(6n+2) .sps-auto-icon,
+.mb-summary article:nth-child(6n+2) .sps-auto-icon,
+.pt-summary article:nth-child(6n+2) .sps-auto-icon {
+  background: #bfdbfe;
+  color: #1d4ed8;
+}
+.stats-grid:not(.dsh-stats) .stat-card:nth-child(6n+3) .sps-auto-icon,
+.pay-stats article:nth-child(6n+3) .sps-auto-icon,
+.fin-stats article:nth-child(6n+3) .sps-auto-icon,
+.rpt-stats article:nth-child(6n+3) .sps-auto-icon,
+.sc-summary article:nth-child(6n+3) .sps-auto-icon,
+.mb-summary article:nth-child(6n+3) .sps-auto-icon,
+.pt-summary article:nth-child(6n+3) .sps-auto-icon {
+  background: #fde68a;
+  color: #b45309;
+}
+.stats-grid:not(.dsh-stats) .stat-card:nth-child(6n+4) .sps-auto-icon,
+.pay-stats article:nth-child(6n+4) .sps-auto-icon,
+.fin-stats article:nth-child(6n+4) .sps-auto-icon,
+.rpt-stats article:nth-child(6n+4) .sps-auto-icon,
+.sc-summary article:nth-child(6n+4) .sps-auto-icon,
+.mb-summary article:nth-child(6n+4) .sps-auto-icon,
+.pt-summary article:nth-child(6n+4) .sps-auto-icon {
+  background: #bbf7d0;
+  color: #15803d;
+}
+.stats-grid:not(.dsh-stats) .stat-card:nth-child(6n+5) .sps-auto-icon,
+.pay-stats article:nth-child(6n+5) .sps-auto-icon,
+.fin-stats article:nth-child(6n+5) .sps-auto-icon,
+.rpt-stats article:nth-child(6n+5) .sps-auto-icon,
+.sc-summary article:nth-child(6n+5) .sps-auto-icon,
+.mb-summary article:nth-child(6n+5) .sps-auto-icon,
+.pt-summary article:nth-child(6n+5) .sps-auto-icon {
+  background: #a5f3fc;
+  color: #0e7490;
+}
+.stats-grid:not(.dsh-stats) .stat-card:nth-child(6n+6) .sps-auto-icon,
+.pay-stats article:nth-child(6n+6) .sps-auto-icon,
+.fin-stats article:nth-child(6n+6) .sps-auto-icon,
+.rpt-stats article:nth-child(6n+6) .sps-auto-icon,
+.sc-summary article:nth-child(6n+6) .sps-auto-icon,
+.mb-summary article:nth-child(6n+6) .sps-auto-icon,
+.pt-summary article:nth-child(6n+6) .sps-auto-icon {
+  background: #fecdd3;
+  color: #be123c;
+}
+
+/* Halaman Login — Tema Pilihan 3 (Emerald Gelap & Emas) */
+.login-page,
+.auth-page,
+body.login-view {
+  background: linear-gradient(135deg, #022c22 0%, #064e3b 55%, #065f46 100%) !important;
+}
+.login-card,
+.auth-card,
+.login-box {
+  border-radius: 20px !important;
+  border: 1px solid rgba(234, 179, 8, 0.35) !important;
+  box-shadow: 0 24px 54px rgba(2, 44, 34, 0.38) !important;
+}
+.login-card h1,
+.login-card h2,
+.auth-card h1,
+.auth-card h2,
+.login-box h1,
+.login-box h2 {
+  color: #022c22 !important;
+}
+.login-card .eyebrow,
+.auth-card .eyebrow,
+.login-brand small {
+  color: #047857 !important;
+  font-weight: 700;
+}
+#loginBtn,
+.login-card button[type="submit"],
+.auth-card button[type="submit"],
+.login-box button[type="submit"] {
+  background: linear-gradient(135deg, #022c22 0%, #064e3b 100%) !important;
+  color: #fde047 !important;
+  border: 1px solid rgba(234, 179, 8, 0.45) !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 10px 22px rgba(2, 44, 34, 0.24) !important;
+}
+#loginBtn:hover,
+.login-card button[type="submit"]:hover,
+.auth-card button[type="submit"]:hover,
+.login-box button[type="submit"]:hover {
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 100%) !important;
+}
+/* 1. Kartu Pesan Lembaga di Dashboard: Masuk Lembut 1x (Tidak Bergerak Terus) */
+@keyframes spsSoftEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.dsh-note,
+.dsh-foot,
+.dsh-message {
+  animation: spsSoftEnter 0.35s ease both !important;
+  transition: none !important;
+}
+
+/* 2. Baris Tabel Mengambang Saat Hover di Semua Halaman (Kecuali Catat Pembayaran) */
+#pageContent table:not(.sps-no-row-enhance) tbody tr {
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+  position: relative;
+}
+#pageContent table:not(.sps-no-row-enhance) tbody tr:hover {
+  transform: scale(1.012) translateY(-1px);
+  background-color: #ecfdf5 !important;
+  box-shadow: 0 8px 20px rgba(6, 78, 59, 0.12);
+  z-index: 2;
+}
+#pageContent table:not(.sps-no-row-enhance) tbody tr:active {
+  transform: scale(0.998);
+}
+
+/* 3. Desain Detail Baris Tabel Meniru Gaya Detail Riwayat Transaksi (.pay-dialog) */
+.sps-modal.sps-row-dialog {
+  width: min(560px, 94vw) !important;
+  text-align: left !important;
+  padding: 22px 24px !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(234, 179, 8, 0.32) !important;
+  box-shadow: 0 24px 48px rgba(2, 44, 34, 0.22) !important;
+}
+.sps-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.sps-dialog-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #059669;
+  margin-bottom: 4px;
+}
+.sps-row-dialog .sps-modal-title {
+  margin: 0 !important;
+  font-size: 18px !important;
+  color: #022c22 !important;
+}
+.sps-dialog-x {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.sps-dialog-x:hover {
+  background: #ecfdf5;
+  color: #064e3b;
+}
+.sps-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+@media (max-width: 520px) {
+  .sps-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.sps-detail-cell {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.sps-detail-cell small {
+  display: block;
+  font-size: 11.5px;
+  color: #475569;
+  margin-bottom: 3px;
+}
+.sps-detail-cell b {
+  display: block;
+  font-size: 13.5px;
+  color: #064e3b;
+  word-break: break-word;
+}

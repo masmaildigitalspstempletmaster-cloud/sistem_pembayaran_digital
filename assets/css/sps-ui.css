@@ -1,0 +1,166 @@
+/* SPS UI — Toast & Modal Modern Seragam */
+.sps-toast-stack {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(360px, calc(100vw - 24px));
+  pointer-events: none;
+}
+
+.sps-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1f2438;
+  border: 1px solid rgba(46, 33, 109, 0.1);
+  border-left: 5px solid #4f46e5;
+  box-shadow: 0 14px 32px rgba(28, 22, 66, 0.14);
+  font-size: 13.5px;
+  line-height: 1.45;
+  animation: spsSlideIn 0.22s ease-out;
+}
+
+.sps-toast.success { border-left-color: #10b981; }
+.sps-toast.error   { border-left-color: #ef4444; }
+.sps-toast.warning { border-left-color: #f59e0b; }
+.sps-toast.info    { border-left-color: #3b82f6; }
+
+.sps-toast-badge {
+  flex: 0 0 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: #4f46e5;
+}
+.sps-toast.success .sps-toast-badge { background: #10b981; }
+.sps-toast.error   .sps-toast-badge { background: #ef4444; }
+.sps-toast.warning .sps-toast-badge { background: #f59e0b; }
+.sps-toast.info    .sps-toast-badge { background: #3b82f6; }
+
+.sps-toast-body { flex: 1; min-width: 0; }
+.sps-toast-title {
+  font-weight: 700;
+  font-size: 13.5px;
+  margin-bottom: 2px;
+  color: #1e1b4b;
+}
+.sps-toast-msg { color: #475569; word-break: break-word; }
+
+.sps-toast-close {
+  border: 0;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.sps-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(20, 15, 48, 0.48);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  animation: spsFadeIn 0.18s ease-out;
+}
+
+.sps-modal {
+  width: min(420px, 100%);
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 24px 60px rgba(20, 15, 48, 0.25);
+  border: 1px solid rgba(46, 33, 109, 0.08);
+  text-align: center;
+}
+
+.sps-modal-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 12px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+}
+.sps-modal-icon.success { background: linear-gradient(135deg, #10b981, #059669); }
+.sps-modal-icon.error   { background: linear-gradient(135deg, #ef4444, #dc2626); }
+.sps-modal-icon.warning { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+
+.sps-modal-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #1e1b4b;
+}
+.sps-modal-msg {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #475569;
+  white-space: pre-line;
+}
+
+.sps-modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.sps-modal-btn {
+  flex: 1;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.sps-modal-btn.cancel {
+  background: #f1f5f9;
+  color: #334155;
+}
+.sps-modal-btn.ok {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #fff;
+}
+.sps-modal-btn.danger {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #fff;
+}
+
+@keyframes spsSlideIn {
+  from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes spsFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (max-width: 640px) {
+  .sps-toast-stack {
+    top: 12px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+}
